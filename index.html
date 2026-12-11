@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+        <h2>Meu App</h2>
+        <div class="nav-item active" onclick="switchView('flashcards', this)">📚 FlashCards</div>
+        <div class="nav-item" onclick="switchView('revisao', this)">🔄 Revisões</div>
+        <div class="nav-item" onclick="switchView('estatisticas', this)">📊 Estatísticas</div>
+        <div class="nav-item" onclick="switchView('configuracoes', this)">⚙️ Configurações</div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- VIEW: FLASHCARDS -->
+        <section id="view-flashcards" class="view-section active">
+            <div class="top-bar">
+                <h3>FlashCards (Novas Questões)</h3>
+                <div class="filters">
+                    <select id="filter-disciplina" onchange="loadDisciplinas()">
+                        <option value="">Todas as Disciplinas</option>
+                    </select>
+                    <select id="filter-assunto" onchange="loadCards()">
+                        <option value="">Todos os Assuntos</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card-container" id="card-area">
+                <p class="empty-state">Carregando banco de dados...</p>
+            </div>
+        </section>
+
+        <!-- VIEW: REVISÃO -->
+        <section id="view-revisao" class="view-section">
+            <div class="top-bar">
+                <h3>Revisões Pendentes</h3>
+                <button class="btn btn-primary" onclick="startReview()">Iniciar Revisão Diária</button>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Os flashcards voltam no dia certo: errou, revê hoje; acertou, o intervalo aumenta.</p>
+            
+            <div class="review-list" id="review-list-container">
+                <!-- Lista gerada via JS -->
+            </div>
+        </section>
+
+        <!-- VIEW: ESTATÍSTICAS -->
+        <section id="view-estatisticas" class="view-section">
+            <h3>Estatísticas de Desempenho</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Acertei Fácil</h4>
+                    <div class="value" id="stat-facil">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Mais ou Menos</h4>
+                    <div class="value" id="stat-medio">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Errei</h4>
+                    <div class="value" id="stat-errei">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Respondido</h4>
+                    <div class="value" id="stat-total">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: CONFIGURAÇÕES -->
+        <section id="view-configuracoes" class="view-section">
+            <h3>Configurações</h3>
+            <div class="config-form">
+                <div class="form-group">
+                    <label>Dias de revisão para "Acertei Fácil":</label>
+                    <input type="number" id="conf-facil" value="10">
+                </div>
+                <div class="form-group">
+                    <label>Dias de revisão para "Mais ou Menos":</label>
+                    <input type="number" id="conf-medio" value="5">
+                </div>
+                <div class="form-group">
+                    <label>Dias de revisão para "Errei":</label>
+                    <input type="number" id="conf-errei" value="3">
+                </div>
+                <button class="btn btn-primary" onclick="saveConfig()" style="width: 100%;">Salvar Configurações</button>
+                
+                <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--border);">
+                
+                <button class="btn btn-red" onclick="resetSystem()" style="width: 100%;">Resetar Sistema (Apagar Dados)</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CARREGAMENTO DOS BANCOS DE DADOS EXTERNOS -->
+    <script src="db_direito_trabalho.js"></script>
+	<script src="db_processual_proccivil.js"></script>
+	<script src="db_direito_civil.js"></script>
+	<script src="db_processual_trabalho.js"></script>
+	<script src="db_direito_administrativo.js"></script>
+	<script src="db_direito_constitucional.js"></script>
+    
+    <!-- LÓGICA DO APLICATIVO -->
+    <script src="app.js"></script>
+</body>
+</html>
